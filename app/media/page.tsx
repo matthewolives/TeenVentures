@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
   {
+    source: "Comunicazione Costruttiva",
+    title: "Oliva, TeenVentures: «Vorrei che i giovani potessero diventare grandi nel loro paese»",
+    href: "https://comunicazionecostruttiva.it/oliva-teenventures-vorrei-che-i-giovani-potessero-diventare-grandi-nel-loro-paese/",
+  },
+  {
+    source: "Conthackto",
+    title: "Non ci sono adulti nella stanza",
+    href: "https://conthackto.com/blog/non-ci-sono-adulti-nella-stanza-38d85eae-5bd29a6c-1bb2-4d01-ae60-c5335d52e641",
+  },
+  {
     source: "StartupItalia",
     title: "A 25 anni crea un programma di imprenditoria per gli adolescenti italiani: «Il mio sogno è essere il modello che non ho avuto»",
     href: "https://startupitalia.eu/lifestyle/a-25-anni-crea-un-programma-di-imprenditoria-per-gli-adolescenti-italiani-mattia-oliva-il-mio-sogno-e-essere-il-modello-che-non-ho-avuto/",
