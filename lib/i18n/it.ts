@@ -12,6 +12,7 @@ const it = {
     afterHours: "After Hours",
     manifesto: "Manifesto",
     media: "Media",
+    donations: "Donazioni",
     contacts: "Contatti",
     menu: "Menu",
     switchTo: "Passa all'inglese",
@@ -134,6 +135,66 @@ const it = {
     whatsappTitle: "Unisciti al gruppo WhatsApp",
     whatsappText: "Resta aggiornato su tutte le novità ed iniziative di TeenVentures",
     whatsappButton: "Unisciti al gruppo WhatsApp →",
+  },
+  donations: {
+    metaTitle: "Donazioni",
+    metaDescription:
+      "Supporta TeenVentures, il programma gratuito per gli under 20 più talentuosi d'Italia. Aiutaci a restare liberi e indipendenti.",
+    eyebrow: "Donazioni",
+    title: "Supportaci",
+    subtitle:
+      "Aiutaci a scoprire i migliori talenti ancora inespressi in Italia e ad accelerare la loro crescita, per farli diventare i migliori professionisti di domani.",
+    intro: [
+      "TeenVentures nasce con un'idea precisa: un programma **gratuito** per tutti i partecipanti, con una sola priorità, la ==crescita personale dei ragazzi==. Nessun secondo fine, nessun interesse nascosto.",
+      "Per restare fedeli a questa idea dobbiamo poter lavorare in modo libero e indipendente. E non è sempre facile: tante realtà che potrebbero finanziare TeenVentures chiederebbero in cambio dei paletti che finirebbero per snaturare il progetto.",
+      "Negli ultimi mesi abbiamo capito che il modo migliore per restare autentici, e per tenere saldi i valori e i principi su cui è nato TeenVentures, è essere sostenuti dalle ==persone che credono in noi==.",
+      "Se anche tu ci credi, puoi supportarci con una donazione dal link qui sotto.",
+    ],
+    donateButton: "Dona ora",
+    donateSoon: "Il link per le donazioni sarà attivo a breve.",
+    tiersTitle: "I pacchetti di donazione",
+    tiersText: "Ogni contributo conta. Per chi vuole fare un passo in più, abbiamo pensato a due pacchetti.",
+    tiers: [
+      {
+        amount: "200 €",
+        perks: ["Un aggiornamento ogni mese su tutte le novità di TeenVentures"],
+      },
+      {
+        amount: "500 €",
+        perks: [
+          "Un aggiornamento ogni mese su tutte le novità di TeenVentures",
+          "La felpa di TeenVentures",
+          "Un posto riservato al Demo Day di fine maggio dell'edizione in corso",
+        ],
+      },
+    ],
+    faqTitle: "Domande frequenti",
+    faq: [
+      {
+        q: "La donazione è deducibile o detraibile dalle tasse?",
+        a: "Stiamo costituendo l'associazione TeenVentures. Le agevolazioni fiscali dipendono dalla sua forma giuridica: appena sarà attiva aggiorneremo questa risposta con tutti i dettagli.",
+      },
+      {
+        q: "Riceverò una ricevuta della donazione?",
+        a: "Sì. Dopo ogni donazione ti invieremo una ricevuta via email.",
+      },
+      {
+        q: "Come vengono usati i soldi donati?",
+        a: "Servono a far funzionare il programma senza costi per i partecipanti: workshop, eventi, Demo Day e tutto ciò che serve ai ragazzi per crescere.",
+      },
+      {
+        q: "Posso donare un importo diverso dai pacchetti?",
+        a: "Certo. I pacchetti sono il nostro modo per dirti grazie, ma puoi donare la cifra che preferisci.",
+      },
+      {
+        q: "Come ricevo la felpa e il posto al Demo Day?",
+        a: "Dopo la donazione ti contatteremo per sapere la taglia della felpa e, appena la data sarà ufficiale, per confermare il tuo posto al Demo Day.",
+      },
+      {
+        q: "Posso sostenervi come azienda?",
+        a: "Sì. Scrivici dalla pagina Contatti e troveremo insieme la formula giusta, nel rispetto dell'indipendenza del programma.",
+      },
+    ],
   },
 };
 

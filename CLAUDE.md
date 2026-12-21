@@ -36,6 +36,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 | `/manifesto` | `app/[lang]/manifesto/page.tsx` |
 | `/sponsor-partner` | `app/[lang]/sponsor-partner/page.tsx` |
 | `/media` | `app/[lang]/media/page.tsx` |
+| `/donazioni` | `app/[lang]/donazioni/page.tsx` |
 | `/contatti` | `app/[lang]/contatti/page.tsx` |
 
 `app/[lang]/layout.tsx` è il layout principale (contiene Navbar e Footer). In `app/`: `globals.css`, `robots.ts`, `sitemap.ts` (entrambe le lingue), `icon.png`.
@@ -48,6 +49,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 ## Note
 
 - After Hours: stesso stile scuro e stesso font del resto del sito (niente più Pacifico). Calendario Luma embeddato in tema scuro (`LUMA_EMBED_URL` in `lib/luma.ts`). Ogni 30 minuti il sito legge il feed calendario pubblico di Luma (`api2.luma.com/ics/get`; l'API `calendar/get-items` risponde 429) per sapere se ci sono eventi futuri: se non ce ne sono mostra "Gli After Hours torneranno presto" al posto del calendario; se Luma non risponde mostra comunque il calendario
+- Donazioni: il link per donare va in `DONATION_URL` in `app/[lang]/donazioni/page.tsx`; finché è vuoto il bottone resta spento con "sarà attivo a breve". Ordine menu in `NAV_LINKS` (Navbar)
 - Media: array `ARTICLES` in `app/[lang]/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
 - Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
 - Homepage: sezione "Come apparso su" = nastro di loghi bianchi (`components/home/PressMarquee.tsx`, loghi bianchi su trasparente in `public/stampa/`)

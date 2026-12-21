@@ -14,10 +14,12 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
   const path = stripLocale(pathname); // pagina corrente senza prefisso di lingua
   const to = (href: string) => localePath(lang, href);
 
+  // Ordine del menu (dopo "Programma"). Portfolio va tra Manifesto e After Hours quando la pagina sarà pronta.
   const NAV_LINKS = [
-    { label: t.afterHours, href: "/after-hours" },
     { label: t.manifesto, href: "/manifesto" },
+    { label: t.afterHours, href: "/after-hours" },
     { label: t.media, href: "/media" },
+    { label: t.donations, href: "/donazioni" },
     { label: t.contacts, href: "/contatti" },
   ];
 

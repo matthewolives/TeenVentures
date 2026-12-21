@@ -13,6 +13,7 @@ const en: Dictionary = {
     afterHours: "After Hours",
     manifesto: "Manifesto",
     media: "Media",
+    donations: "Donate",
     contacts: "Contact",
     menu: "Menu",
     switchTo: "Switch to Italian",
@@ -134,6 +135,66 @@ const en: Dictionary = {
     whatsappTitle: "Join the WhatsApp group",
     whatsappText: "Stay up to date on all TeenVentures news and initiatives",
     whatsappButton: "Join the WhatsApp group →",
+  },
+  donations: {
+    metaTitle: "Donate",
+    metaDescription:
+      "Support TeenVentures, the free program for Italy's most talented under-20s. Help us stay free and independent.",
+    eyebrow: "Donate",
+    title: "Support us",
+    subtitle:
+      "Help us discover Italy's best untapped talent and accelerate their growth, so they become tomorrow's best professionals.",
+    intro: [
+      "TeenVentures was born with a clear idea: a program that is **free** for every participant, with one priority only, the ==personal growth of young people==. No ulterior motives, no hidden interests.",
+      "To stay true to that idea we need to work freely and independently. That isn't always easy: many organisations that could fund TeenVentures would ask for strings attached that would end up changing what the project is.",
+      "Over the past months we've realised that the best way to stay authentic, and to keep the values and principles TeenVentures was built on solid, is to be supported by the ==people who believe in us==.",
+      "If you believe in us too, you can support us with a donation through the link below.",
+    ],
+    donateButton: "Donate now",
+    donateSoon: "The donation link will be live soon.",
+    tiersTitle: "Donation packages",
+    tiersText: "Every contribution counts. For those who want to go one step further, we've put together two packages.",
+    tiers: [
+      {
+        amount: "€200",
+        perks: ["A monthly update on everything new at TeenVentures"],
+      },
+      {
+        amount: "€500",
+        perks: [
+          "A monthly update on everything new at TeenVentures",
+          "The TeenVentures hoodie",
+          "A reserved seat at the end-of-May Demo Day of the current edition",
+        ],
+      },
+    ],
+    faqTitle: "Frequently asked questions",
+    faq: [
+      {
+        q: "Is my donation tax-deductible?",
+        a: "We're in the process of setting up the TeenVentures association. Tax benefits depend on its legal form: as soon as it's up and running we'll update this answer with all the details.",
+      },
+      {
+        q: "Will I get a receipt for my donation?",
+        a: "Yes. After every donation we'll send you a receipt by email.",
+      },
+      {
+        q: "How is the money used?",
+        a: "It keeps the program running at no cost to participants: workshops, events, Demo Day and everything young people need to grow.",
+      },
+      {
+        q: "Can I donate a different amount?",
+        a: "Of course. The packages are our way of saying thank you, but you can donate whatever amount you like.",
+      },
+      {
+        q: "How do I get the hoodie and the Demo Day seat?",
+        a: "After your donation we'll get in touch to ask your hoodie size and, once the date is official, to confirm your seat at Demo Day.",
+      },
+      {
+        q: "Can I support you as a company?",
+        a: "Yes. Write to us from the Contact page and we'll find the right arrangement together, while keeping the program independent.",
+      },
+    ],
   },
 };
 
