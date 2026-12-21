@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import Bacheca from "./Bacheca";
 
 // Prima schermata della Home: titolo sopra la bacheca, che si dissolve scorrendo verso il basso.
-export default function HomeHero() {
+export default function HomeHero({ title }: { title: string[] }) {
   const board = useRef<HTMLDivElement>(null);
-  const title = useRef<HTMLDivElement>(null);
+  const titleBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -17,9 +17,9 @@ export default function HomeHero() {
         board.current.style.opacity = String(1 - p);
         board.current.style.transform = `scale(${1 + p * 0.06})`;
       }
-      if (title.current) {
-        title.current.style.opacity = String(1 - p * 0.9);
-        title.current.style.transform = `translateY(${p * -40}px)`;
+      if (titleBox.current) {
+        titleBox.current.style.opacity = String(1 - p * 0.9);
+        titleBox.current.style.transform = `translateY(${p * -40}px)`;
       }
     };
     const onScroll = () => {
@@ -46,13 +46,15 @@ export default function HomeHero() {
       </div>
 
       <div
-        ref={title}
+        ref={titleBox}
         className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
         <h1 className="font-bryndan text-5xl leading-[1.05] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] sm:text-6xl md:text-7xl lg:text-8xl">
-          The House of
-          <br />
-          Teen Builders
+          {title.map((line, i) => (
+            <span key={i} className="block">
+              {line}
+            </span>
+          ))}
         </h1>
       </div>
 

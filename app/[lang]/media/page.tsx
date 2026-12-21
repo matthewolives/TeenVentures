@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { getDictionary, pageMetadata, resolveLang } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Media",
-  description:
-    "Forbes Italia, Università Federico II, Caserta Web e altri hanno parlato di TeenVentures. Leggi la rassegna stampa.",
-};
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const lang = await resolveLang(params);
+  const t = getDictionary(lang).media;
+  return pageMetadata(lang, "/media", { title: t.metaTitle, description: t.metaDescription });
+}
 
 const ARTICLES = [
   {
     source: "Forbes Italia",
-    title: "TeenVentures a Milano: la carica degli under-20 che vogliono ridisegnare il futuro del business italiano",
+    title:
+      "TeenVentures a Milano: la carica degli under-20 che vogliono ridisegnare il futuro del business italiano",
     href: "https://nextleaders.forbes.it/articoli/teenventures-a-milano-la-carica-degli-under-20-che-vogliono-ridisegnare-il-futuro-del-business-italiano",
   },
   {
     source: "StartupItalia",
-    title: "A 25 anni crea un programma di imprenditoria per gli adolescenti italiani: «Il mio sogno è essere il modello che non ho avuto»",
+    title:
+      "A 25 anni crea un programma di imprenditoria per gli adolescenti italiani: «Il mio sogno è essere il modello che non ho avuto»",
     href: "https://startupitalia.eu/lifestyle/a-25-anni-crea-un-programma-di-imprenditoria-per-gli-adolescenti-italiani-mattia-oliva-il-mio-sogno-e-essere-il-modello-che-non-ho-avuto/",
   },
   {
@@ -56,48 +59,39 @@ const ARTICLES = [
   },
 ];
 
-export default function MediaPage() {
+export default async function MediaPage({ params }: Props) {
+  const lang = await resolveLang(params);
+  const t = getDictionary(lang).media;
+
   return (
-    <>
-      <Navbar />
-      <main className="flex-1 pt-16">
-        {/* Header */}
-        <section className="py-20 md:py-28 flex justify-center px-6">
-          <div className="max-w-3xl w-full">
-            <p className="font-mono text-xs tracking-widest text-white/50 uppercase mb-6">
-              Media
-            </p>
-            <h1 className="font-bryndan text-4xl md:text-5xl text-white leading-tight">
-              Hanno parlato di noi.
-            </h1>
-          </div>
-        </section>
+    <main className="flex-1 pt-16">
+      {/* Header */}
+      <section className="py-20 md:py-28 flex justify-center px-6">
+        <div className="max-w-3xl w-full">
+          <p className="font-mono text-xs tracking-widest text-white/50 uppercase mb-6">{t.eyebrow}</p>
+          <h1 className="font-bryndan text-4xl md:text-5xl text-white leading-tight">{t.title}</h1>
+        </div>
+      </section>
 
-        <div className="section-divider" />
+      <div className="section-divider" />
 
-        {/* Articles */}
-        <section className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-          <div className="flex flex-col divide-y divide-white/15">
-            {ARTICLES.map((article, i) => (
-              <a
-                key={i}
-                href={article.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-8 flex flex-col gap-2 hover:opacity-70 transition-opacity group"
-              >
-                <p className="font-mono text-xs tracking-widest text-white/40 uppercase">
-                  {article.source}
-                </p>
-                <p className="font-mono text-lg text-white leading-relaxed">
-                  {article.title} →
-                </p>
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+      {/* Articles */}
+      <section className="max-w-3xl mx-auto px-6 py-16 md:py-24">
+        <div className="flex flex-col divide-y divide-white/15">
+          {ARTICLES.map((article, i) => (
+            <a
+              key={i}
+              href={article.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-8 flex flex-col gap-2 hover:opacity-70 transition-opacity group"
+            >
+              <p className="font-mono text-xs tracking-widest text-white/40 uppercase">{article.source}</p>
+              <p className="font-mono text-lg text-white leading-relaxed">{article.title} →</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
