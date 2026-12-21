@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# originali della bacheca (troppo pesanti per git): le versioni web sono in public/board
+/public/Bacheca/

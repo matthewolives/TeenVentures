@@ -41,6 +41,7 @@ Altri file in `app/`: `layout.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`.
 - After Hours: sfondo bianco (design diverso dal resto del sito), calendario Luma embeddato via iframe (`https://luma.com/embed/calendar/cal-9Cf7KMxCZQzNAHk/events`); gli eventi si aggiornano da soli dal calendario Luma
 - `components/AfterHoursScroller.tsx` e `lib/luma.ts` non sono più usati (sostituiti dall'embed Luma)
 - Media: array `ARTICLES` in `app/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
+- Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
 - Homepage: sezione "Come apparso su" con loghi in `public/logo-*.webp`
 - Navbar dropdown Competizione è espandibile: aggiungere voci in `NAV_EDITIONS` array in `Navbar.tsx`
 - Logo: `public/Logo.png` (copiato da root del repo)

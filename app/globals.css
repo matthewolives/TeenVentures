@@ -107,6 +107,39 @@ body {
   color: #ffffff;
 }
 
+/* Bacheca in Home: ogni colonna scorre verso il basso all'infinito */
+@keyframes bacheca-scroll {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.bacheca-track {
+  animation-name: bacheca-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.bacheca-column:hover .bacheca-track {
+  animation-play-state: paused;
+}
+
+@keyframes bacheca-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(6px); opacity: 0.9; }
+}
+
+.bacheca-hint {
+  animation: bacheca-hint 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bacheca-track,
+  .bacheca-hint {
+    animation: none;
+  }
+}
+
 /* Section divider */
 .section-divider {
   border-top: 1px solid rgba(255, 255, 255, 0.2);

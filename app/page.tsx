@@ -1,39 +1,21 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HomeHero from "@/components/home/HomeHero";
 
 export default function Home() {
   return (
     <>
       <Navbar />
       <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section className="max-w-7xl mx-auto px-6 py-24 md:py-36">
-          <h1 className="font-bryndan text-4xl md:text-5xl lg:text-6xl text-white leading-tight max-w-4xl">
-            Il primo programma di imprenditoria per adolescenti italiani.
-          </h1>
-          <div className="mt-10">
-            <Link href="/competizione/vol1" className="inline-block bg-white text-black border border-white px-6 py-3 text-base hover:bg-transparent hover:text-white transition-colors">
-              Scopri la competizione →
-            </Link>
-          </div>
-        </section>
-
-        <div className="section-divider" />
+        <HomeHero />
 
         {/* Descrizione */}
-        <section className="max-w-7xl mx-auto px-6 py-20 md:py-28 flex justify-center">
-          <div className="font-mono text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed space-y-6">
-            <p>TeenVentures è il primo programma di imprenditoria per adolescenti italiani.</p>
-            <p>
-              È un posto dove i ragazzi più ambiziosi d&apos;Italia si incontrano, imparano
-              da chi ha già costruito qualcosa di reale, e iniziano a costruire a loro volta.
-            </p>
-            <p>
-              Non aspettare che qualcuno ti dia il permesso.<br />
-              <span className="text-white">Qui nessuno ti dirà che pensi troppo in grande.</span>
-            </p>
-          </div>
+        <section className="max-w-7xl mx-auto px-6 py-24 md:py-36 flex justify-center">
+          <p className="font-bryndan text-2xl md:text-4xl lg:text-[2.6rem] text-white/80 max-w-4xl leading-snug text-center">
+            <span className="text-white">TeenVentures</span>{" "}è un programma per gli under 20 più
+            talentuosi ed affamati d&apos;Italia, il cui potenziale è ancora inespresso.
+          </p>
         </section>
 
         <div className="section-divider" />
