@@ -15,7 +15,7 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
   const to = (href: string) => localePath(lang, href);
 
   const NAV_LINKS = [
-    { label: t.afterHours, href: "/after-hours", afterHours: true },
+    { label: t.afterHours, href: "/after-hours" },
     { label: t.manifesto, href: "/manifesto" },
     { label: t.media, href: "/media" },
     { label: t.contacts, href: "/contatti" },
@@ -103,8 +103,8 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
               <Link
                 href={to(link.href)}
                 className={`font-mono text-sm tracking-wide transition-opacity hover:opacity-60 ${
-                  link.afterHours ? "nav-after-hours" : ""
-                } ${isActive(link.href) ? "opacity-100 underline underline-offset-4" : "opacity-80"}`}
+                  isActive(link.href) ? "opacity-100 underline underline-offset-4" : "opacity-80"
+                }`}
               >
                 {link.label}
               </Link>
@@ -168,9 +168,7 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
               <li key={link.href}>
                 <Link
                   href={to(link.href)}
-                  className={`font-mono text-sm text-white opacity-80 hover:opacity-100 ${
-                    link.afterHours ? "nav-after-hours" : ""
-                  }`}
+                  className="font-mono text-sm text-white opacity-80 hover:opacity-100"
                 >
                   {link.label}
                 </Link>

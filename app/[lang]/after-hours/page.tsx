@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { getDictionary, pageMetadata, resolveLang } from "@/lib/i18n";
+import { LUMA_EMBED_URL, getCalendarStatus } from "@/lib/luma";
+
+// Ricontrolla il calendario Luma ogni 30 minuti (deve restare uguale a LUMA_REVALIDATE in lib/luma.ts).
+export const revalidate = 1800;
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -12,62 +16,67 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AfterHoursPage({ params }: Props) {
   const lang = await resolveLang(params);
   const t = getDictionary(lang).afterHours;
+  const status = await getCalendarStatus();
 
   return (
-    <main className="after-hours-page font-bryndan flex-1 bg-white pt-16 text-black">
+    <main className="flex-1 pt-16">
       {/* Header */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-        <h1 className="mx-auto w-[90%] text-[2.058rem] leading-[1.2] text-black md:text-[2.618rem] lg:text-[3.33rem]">
-          <span className="font-pacifico font-normal">After Hours</span>{" "}
-          <span className="font-teenventures text-base md:text-[1.272rem] lg:text-[1.618rem]">{t.by}</span>
-        </h1>
-        <div className="mx-auto mt-6 w-[90%] space-y-4 text-base leading-[1.618] text-black/60 md:text-[1.272rem]">
-          <p>
-            <span className="font-pacifico">After Hours</span> {t.intro[0]}
-          </p>
-          <p>{t.intro[1]}</p>
+      <section className="py-20 md:py-28 flex justify-center px-6">
+        <div className="max-w-3xl w-full">
+          <h1 className="font-bryndan text-5xl md:text-6xl lg:text-7xl text-white leading-tight">
+            After Hours{" "}
+            <span className="block mt-2 font-mono text-base md:text-lg text-white/50">{t.by}</span>
+          </h1>
+          <div className="mt-10 font-mono text-lg md:text-xl text-white/70 leading-relaxed space-y-6">
+            {t.intro.map((p, i) => (
+              <p key={i} className={i === 0 ? "text-white" : undefined}>
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
       <div className="section-divider" />
 
-      {/* Luma calendar embed */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-        <h2 className="mx-auto mb-10 w-[90%] text-[2.058rem] leading-[1.2] text-black md:text-[2.618rem]">
-          {t.calendarTitle} <span className="font-pacifico">After Hours</span>
-        </h2>
-        <div className="w-full overflow-hidden rounded-sm">
-          <iframe
-            src="https://luma.com/embed/calendar/cal-9Cf7KMxCZQzNAHk/events"
-            width="100%"
-            height="600"
-            frameBorder="0"
-            style={{ border: "1px solid #bfcbda88", borderRadius: "4px" }}
-            allowFullScreen
-            aria-hidden={false}
-            tabIndex={0}
-          />
-        </div>
+      {/* Calendario, oppure "torneranno presto" se non ci sono eventi in programma */}
+      <section className="max-w-5xl mx-auto px-6 py-20 md:py-28">
+        {status === "empty" ? (
+          <div className="border border-white/20 px-6 py-20 md:py-28 text-center">
+            <h2 className="font-bryndan text-3xl md:text-5xl text-white leading-tight">{t.comingSoonTitle}</h2>
+            <p className="mt-6 mx-auto max-w-xl font-mono text-base md:text-lg text-white/55 leading-relaxed">
+              {t.comingSoonText}
+            </p>
+          </div>
+        ) : (
+          <>
+            <h2 className="font-bryndan text-3xl md:text-5xl text-white leading-tight mb-10">{t.calendarTitle}</h2>
+            <iframe
+              src={LUMA_EMBED_URL}
+              title={t.calendarTitle}
+              width="100%"
+              height="600"
+              className="block w-full border border-white/20 bg-black"
+              allowFullScreen
+            />
+          </>
+        )}
       </section>
 
       <div className="section-divider" />
 
-      {/* WhatsApp section */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-        <div className="text-center">
-          <p className="mb-6 text-[1.272rem] leading-[1.2] text-black md:text-[1.618rem]">
-            {t.whatsappTitle}
-          </p>
-          <p className="mx-auto mb-8 max-w-xl text-base leading-[1.618] text-black/60">{t.whatsappText}</p>
-          <a
-            href="https://chat.whatsapp.com/Io3E85jCHee4vIMJICLuei?mode=gi_t"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block border border-black bg-black px-6 py-3 text-base text-white transition-colors hover:bg-transparent hover:text-black"
-          >
-            {t.whatsappButton}
-          </a>
-        </div>
+      {/* WhatsApp */}
+      <section className="max-w-7xl mx-auto px-6 py-20 md:py-28 text-center">
+        <h2 className="font-bryndan text-3xl md:text-4xl text-white mb-4">{t.whatsappTitle}</h2>
+        <p className="mx-auto mb-10 max-w-xl font-mono text-base text-white/60 leading-relaxed">{t.whatsappText}</p>
+        <a
+          href="https://chat.whatsapp.com/Io3E85jCHee4vIMJICLuei?mode=gi_t"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block bg-white text-black border border-white px-7 py-3 text-base md:text-lg hover:bg-transparent hover:text-white transition-colors"
+        >
+          {t.whatsappButton}
+        </a>
       </section>
     </main>
   );

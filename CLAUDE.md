@@ -13,7 +13,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 - Sfondo: `#000000` | Testo: `#FFFFFF`
 - Font titoli: **Bryndan Write** — file `public/fonts/BryndanWriteBook-nGPM.ttf`, caricato con `@font-face` in `app/globals.css`; classe `font-bryndan`
 - Font corpo: classe `font-mono`, ma in `app/globals.css` è ridefinita e usa anch'essa Bryndan Write (fallback `Segoe Script`, cursive)
-- Altri font: `font-pacifico` (Google Fonts, titoli After Hours), `font-teenventures` (alias di Bryndan Write), `font-poppins`
+- Altri font: `font-teenventures` (alias di Bryndan Write), `font-poppins`
 - Bottoni: `border border-white bg-transparent text-white hover:bg-white hover:text-black`
 - Separatori: classe `section-divider` (definita in `app/globals.css`)
 
@@ -47,7 +47,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 
 ## Note
 
-- After Hours: sfondo bianco (design diverso dal resto del sito), calendario Luma embeddato via iframe (`https://luma.com/embed/calendar/cal-9Cf7KMxCZQzNAHk/events`); gli eventi si aggiornano da soli dal calendario Luma
+- After Hours: stesso stile scuro e stesso font del resto del sito (niente più Pacifico). Calendario Luma embeddato in tema scuro (`LUMA_EMBED_URL` in `lib/luma.ts`). Ogni 30 minuti il sito chiede a Luma se ci sono eventi futuri: se non ce ne sono mostra "Gli After Hours torneranno presto" al posto del calendario; se Luma non risponde mostra comunque il calendario
 - Media: array `ARTICLES` in `app/[lang]/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
 - Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
 - Homepage: sezione "Come apparso su" = nastro di loghi bianchi (`components/home/PressMarquee.tsx`, loghi bianchi su trasparente in `public/stampa/`)
