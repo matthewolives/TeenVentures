@@ -1,68 +1,56 @@
-export const LUMA_CALENDAR_URL = "https://lu.ma/ah-tv";
+// Calendario Luma degli After Hours.
+// La pagina mostra il calendario embeddato; se non ci sono eventi futuri mostra invece "Gli After Hours torneranno presto".
+
 const CALENDAR_ID = "cal-9Cf7KMxCZQzNAHk";
 
-export type CalendarEvent = {
-  id: string;
-  name: string;
-  image: string;
-  href: string;
-  startAt: string;
-  date: string;
-  location: string;
-};
+/** Calendario embeddato, in tema scuro per stare sul nero del sito. */
+export const LUMA_EMBED_URL = `https://luma.com/embed/calendar/${CALENDAR_ID}/events?lt=dark`;
 
-type PublicEvent = {
-  api_id?: string;
-  name?: string;
-  start_at?: string;
-  url?: string;
-  cover_url?: string;
-  visibility?: string;
-  location_type?: string;
-  geo_address_info?: { city_state?: string; city?: string };
-};
+/** Feed calendario pubblico di Luma (lo stesso che si usa per iscriversi da Google Calendar). */
+const LUMA_ICS_URL = `https://api2.luma.com/ics/get?entity=calendar&id=${CALENDAR_ID}`;
 
-export function normalizeEvents(entries: { event?: PublicEvent; status?: string }[], now = Date.now()): CalendarEvent[] {
-  const events = new Map<string, CalendarEvent>();
-  for (const { event, status } of entries) {
-    if (!event || (status && status !== "approved") || event.visibility !== "public") continue;
-    const { api_id: id, name, start_at: startAt, url } = event;
-    if (!id || !name || !startAt || !url || !Number.isFinite(Date.parse(startAt)) || Date.parse(startAt) <= now) continue;
-    const href = new URL(url, "https://lu.ma/");
-    if (href.protocol !== "https:" || !["lu.ma", "luma.com"].includes(href.hostname)) continue;
-    const image = event.cover_url?.startsWith("https://") ? event.cover_url : "/soon.png";
-    events.set(id, {
-      id, name, image, href: href.href, startAt,
-      date: new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Rome" }).format(new Date(startAt)),
-      location: event.location_type === "meet" ? "Google Meet" : event.location_type === "offline" ? event.geo_address_info?.city_state || event.geo_address_info?.city || "In presenza" : "Online",
-    });
-  }
-  return [...events.values()].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
+/** Ogni quanto (secondi) il sito ricontrolla se ci sono eventi in calendario. */
+export const LUMA_REVALIDATE = 1800;
+
+/**
+ * "upcoming": ci sono eventi futuri o in corso → mostra il calendario
+ * "empty":    nessun evento futuro → mostra il messaggio "torneranno presto"
+ * "unknown":  Luma non ha risposto → mostra il calendario (meglio che dire per errore che non ci sono eventi)
+ */
+export type CalendarStatus = "upcoming" | "empty" | "unknown";
+
+/** Converte una data iCalendar (20261126T183000Z oppure 20261126) in millisecondi. */
+function parseIcsDate(value: string): number {
+  const m = value.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2}))?/);
+  if (!m) return NaN;
+  const [, y, mo, d, h = "23", mi = "59", s = "59"] = m;
+  return Date.UTC(+y, +mo - 1, +d, +h, +mi, +s);
 }
 
-// Public endpoint used by Luma's calendar. No API key is needed. This is not
-// their supported paid API, so schema/network failures must stay non-fatal.
-export async function fetchUpcomingEvents(): Promise<{ events: CalendarEvent[]; unavailable: boolean }> {
+/** Fine di ogni evento del feed (o inizio, se manca la fine). */
+export function eventEnds(ics: string): number[] {
+  return ics
+    .split("BEGIN:VEVENT")
+    .slice(1)
+    .map((block) => {
+      const end = block.match(/^DTEND[^:\n]*:(\S+)/m) ?? block.match(/^DTSTART[^:\n]*:(\S+)/m);
+      return end ? parseIcsDate(end[1]) : NaN;
+    })
+    .filter(Number.isFinite);
+}
+
+export async function getCalendarStatus(): Promise<CalendarStatus> {
   try {
-    const entries: { event?: PublicEvent; status?: string }[] = [];
-    const cursors = new Set<string>();
-    let cursor: string | undefined;
-    do {
-      const url = new URL("https://api.lu.ma/calendar/get-items");
-      url.search = new URLSearchParams({ calendar_api_id: CALENDAR_ID, period: "future", pagination_limit: "100", ...(cursor ? { pagination_cursor: cursor } : {}) }).toString();
-      const response = await fetch(url, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10000) });
-      if (!response.ok) throw new Error(`Luma responded ${response.status}`);
-      const data = await response.json();
-      if (!Array.isArray(data.entries)) throw new Error("Invalid Luma calendar response");
-      entries.push(...data.entries);
-      if (!data.has_more) break;
-      cursor = data.next_cursor;
-      if (!cursor || cursors.has(cursor) || cursors.size >= 100) throw new Error("Invalid Luma pagination");
-      cursors.add(cursor);
-    } while (cursor);
-    return { events: normalizeEvents(entries), unavailable: false };
-  } catch (error) {
-    console.error("Unable to load Luma calendar:", error);
-    return { events: [], unavailable: true };
+    const response = await fetch(LUMA_ICS_URL, {
+      next: { revalidate: LUMA_REVALIDATE },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return "unknown";
+    const ics = await response.text();
+    if (!ics.startsWith("BEGIN:VCALENDAR")) return "unknown";
+    const now = Date.now();
+    return eventEnds(ics).some((end) => end > now) ? "upcoming" : "empty";
+  } catch {
+    return "unknown";
   }
 }

@@ -1,0 +1,215 @@
+[
+  {
+    "type": "image",
+    "src": "/board/AnthonyLinkedin1.jpg",
+    "w": 640,
+    "h": 724
+  },
+  {
+    "type": "image",
+    "src": "/board/AnthonyLinkedin2.jpg",
+    "w": 640,
+    "h": 660
+  },
+  {
+    "type": "image",
+    "src": "/board/AnthonyLinkedin3.jpg",
+    "w": 640,
+    "h": 878
+  },
+  {
+    "type": "image",
+    "src": "/board/AnthonyLinkedin4.jpg",
+    "w": 640,
+    "h": 1158
+  },
+  {
+    "type": "image",
+    "src": "/board/AnthonyLinkedin5.jpg",
+    "w": 640,
+    "h": 954
+  },
+  {
+    "type": "image",
+    "src": "/board/DamiLinkedin1.jpg",
+    "w": 500,
+    "h": 1260
+  },
+  {
+    "type": "image",
+    "src": "/board/DamiLinkedin2.jpg",
+    "w": 500,
+    "h": 1444
+  },
+  {
+    "type": "video",
+    "src": "/board/DemoNightWave.mp4",
+    "poster": "/board/DemoNightWave.jpg",
+    "w": 854,
+    "h": 480
+  },
+  {
+    "type": "image",
+    "src": "/board/FilippoLinkedin2.jpg",
+    "w": 640,
+    "h": 1112
+  },
+  {
+    "type": "image",
+    "src": "/board/FilippoLinkedin3.jpg",
+    "w": 640,
+    "h": 954
+  },
+  {
+    "type": "image",
+    "src": "/board/FilippoLinkedin1.jpg",
+    "w": 640,
+    "h": 840
+  },
+  {
+    "type": "image",
+    "src": "/board/FlavioLinkedin1.jpg",
+    "w": 640,
+    "h": 838
+  },
+  {
+    "type": "image",
+    "src": "/board/FlavioLinkedin2.jpg",
+    "w": 640,
+    "h": 904
+  },
+  {
+    "type": "image",
+    "src": "/board/FlavioLinkedin3.jpg",
+    "w": 640,
+    "h": 954
+  },
+  {
+    "type": "image",
+    "src": "/board/FraLinkedin1.jpg",
+    "w": 640,
+    "h": 1272
+  },
+  {
+    "type": "image",
+    "src": "/board/FraLinkedin2.jpg",
+    "w": 640,
+    "h": 1270
+  },
+  {
+    "type": "image",
+    "src": "/board/FraLinkedin3.jpg",
+    "w": 640,
+    "h": 1484
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuliaLinkedin1.jpg",
+    "w": 500,
+    "h": 1282
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuliaLinkedin2.jpg",
+    "w": 640,
+    "h": 1050
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuliaLinkedin3.jpg",
+    "w": 640,
+    "h": 1330
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuseLinkedin1.jpg",
+    "w": 640,
+    "h": 884
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuseLinkedin2.jpg",
+    "w": 640,
+    "h": 726
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuseLinkedin3.jpg",
+    "w": 640,
+    "h": 1156
+  },
+  {
+    "type": "image",
+    "src": "/board/GiuseLinkedin4.jpg",
+    "w": 640,
+    "h": 1164
+  },
+  {
+    "type": "image",
+    "src": "/board/LeoLinkedin1.jpg",
+    "w": 640,
+    "h": 596
+  },
+  {
+    "type": "image",
+    "src": "/board/NoahLinkedin1.jpg",
+    "w": 640,
+    "h": 1522
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoGiulia.mp4",
+    "poster": "/board/VideoGiulia.jpg",
+    "w": 480,
+    "h": 640
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoDami1.mp4",
+    "poster": "/board/VideoDami1.jpg",
+    "w": 480,
+    "h": 646
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoDami2.mp4",
+    "poster": "/board/VideoDami2.jpg",
+    "w": 480,
+    "h": 960
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoDami3.mp4",
+    "poster": "/board/VideoDami3.jpg",
+    "w": 480,
+    "h": 776
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoFelpe.mp4",
+    "poster": "/board/VideoFelpe.jpg",
+    "w": 480,
+    "h": 854
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoFlavio.mp4",
+    "poster": "/board/VideoFlavio.jpg",
+    "w": 784,
+    "h": 480
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoFra.mp4",
+    "poster": "/board/VideoFra.jpg",
+    "w": 480,
+    "h": 854
+  },
+  {
+    "type": "video",
+    "src": "/board/VideoWave.mp4",
+    "poster": "/board/VideoWave.jpg",
+    "w": 480,
+    "h": 854
+  }
+]

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @font-face {
@@ -15,10 +15,6 @@
 
 @utility font-teenventures {
   font-family: 'Bryndan Write', 'Segoe Script', cursive;
-}
-
-@utility font-pacifico {
-  font-family: 'Pacifico', cursive;
 }
 
 @utility font-poppins {
@@ -50,21 +46,6 @@ body {
 /* Override monospace utility to use Bryndan Write globally */
 .font-mono {
   font-family: 'Bryndan Write', 'Segoe Script', cursive;
-}
-
-.nav-after-hours {
-  font-family: 'Pacifico', cursive;
-  color: #ffffff;
-  opacity: 1;
-  text-shadow: 0 0 0 transparent;
-  transition: color 180ms cubic-bezier(0.23, 1, 0.32, 1), text-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.nav-after-hours:hover,
-.nav-after-hours:focus-visible {
-  color: #f4b940;
-  opacity: 1;
-  text-shadow: 0 0 8px rgba(244, 185, 64, 0.9), 0 0 22px rgba(244, 185, 64, 0.55);
 }
 
 /* Button base */
@@ -107,15 +88,66 @@ body {
   color: #ffffff;
 }
 
+/* Bacheca in Home: ogni colonna scorre verso il basso all'infinito */
+@keyframes bacheca-scroll {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.bacheca-track {
+  animation-name: bacheca-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.bacheca-column:hover .bacheca-track {
+  animation-play-state: paused;
+}
+
+@keyframes bacheca-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(6px); opacity: 0.9; }
+}
+
+.bacheca-hint {
+  animation: bacheca-hint 2.4s ease-in-out infinite;
+}
+
+/* Loghi stampa in Home: scorrono in orizzontale, si illuminano al passaggio */
+@keyframes press-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.press-track {
+  animation: press-scroll 40s linear infinite;
+}
+
+.press-marquee:hover .press-track {
+  animation-play-state: paused;
+}
+
+.press-logo {
+  opacity: 0.4;
+  transition: opacity 250ms ease;
+}
+
+.press-logo:hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-track,
+  .bacheca-track,
+  .bacheca-hint {
+    animation: none;
+  }
+}
+
 /* Section divider */
 .section-divider {
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.after-hours-page .section-divider {
-  border-top-color: rgba(0, 0, 0, 0.2);
-}
 
-.after-hours-page .font-pacifico {
-  color: #f4b940;
-}
