@@ -47,7 +47,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 
 ## Note
 
-- After Hours: stesso stile scuro e stesso font del resto del sito (niente più Pacifico). Calendario Luma embeddato in tema scuro (`LUMA_EMBED_URL` in `lib/luma.ts`). Ogni 30 minuti il sito chiede a Luma se ci sono eventi futuri: se non ce ne sono mostra "Gli After Hours torneranno presto" al posto del calendario; se Luma non risponde mostra comunque il calendario
+- After Hours: stesso stile scuro e stesso font del resto del sito (niente più Pacifico). Calendario Luma embeddato in tema scuro (`LUMA_EMBED_URL` in `lib/luma.ts`). Ogni 30 minuti il sito legge il feed calendario pubblico di Luma (`api2.luma.com/ics/get`; l'API `calendar/get-items` risponde 429) per sapere se ci sono eventi futuri: se non ce ne sono mostra "Gli After Hours torneranno presto" al posto del calendario; se Luma non risponde mostra comunque il calendario
 - Media: array `ARTICLES` in `app/[lang]/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
 - Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
 - Homepage: sezione "Come apparso su" = nastro di loghi bianchi (`components/home/PressMarquee.tsx`, loghi bianchi su trasparente in `public/stampa/`)
@@ -55,3 +55,4 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 - Logo: `public/Logo.png` (copiato da root del repo)
 - Deploy: push su `main` → Vercel (piano Hobby) tramite `.github/workflows/deploy.yml` che chiama il Deploy Hook (secret `VERCEL_DEPLOY_HOOK`). Non modificare quel workflow
 - Il sito è in italiano (lingua principale) e in inglese: vedi sezione Lingue
+- Dev server: se una modifica a `app/globals.css` non si vede, è la cache di Turbopack: ferma il server, cancella `.next` e riavvia

@@ -15,7 +15,7 @@ const MENTORS = [
   { name: "Gabriele Concli", company: "Monarch" },
   { name: "Lorenzo Milano", company: "Pillar" },
   { name: "Samuel Mouhadab", company: "JetHR" },
-  { name: "Alessandro Lombardo", company: "Augment.org" },
+  { name: "Alessandro Lombardo", company: "Paradigma" },
   { name: "Matteo Melina", company: "Cibus" },
   { name: "Irene Mingozzi", company: "Italian Founders Fund" },
   { name: "Cesca Centini", company: "The Modern Renaissance" },

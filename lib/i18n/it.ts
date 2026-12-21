@@ -31,7 +31,8 @@ const it = {
     programTitle: "Programma",
     programText:
       "Scopri il programma che trasforma giovani talenti nella nuova generazione di professionisti italiani",
-    afterHoursText: "Webinar serali su imprenditoria e startup, aperti a tutti.",
+    afterHoursText:
+      "Webinar su imprenditoria e startup con nuovi ospiti ogni Giovedì sera, aperti a tutti gli under 20 d'Italia",
     discover: "→ Scopri",
     pressLabel: "Come apparso su",
   },
@@ -53,8 +54,8 @@ const it = {
       "La prima edizione di TeenVentures si è tenuta nella primavera del 2026. 20 adolescenti selezionati da 9 città italiane hanno affrontato un percorso di due mesi a fianco di founders e professionisti delle realtà più rilevanti del mondo startup e VC italiano.",
       "Otto workshop per preparare i ragazzi all'evento finale: un Demo Day a Milano davanti a 100 persone e una giuria formata da founders e investitori. Ogni gruppo ha presentato il proprio progetto, costruito nel corso del programma, in una vera pitch session.",
       "Il gruppo vincitore di TeenVentures Vol.1 è stato Restry, composto da [Flavio Bernoni](https://www.linkedin.com/in/flavio-bernoni/), [Giuseppe Di Sorbo](https://www.linkedin.com/in/giuseppe-di-sorbo-0b4a29275/), e [Francesco Di Stefano](https://www.linkedin.com/in/francesco-di-stefano-/), che hanno ideato un tool per automatizzare i processi ripetitivi del video editing e permettere a video editors di concentrarsi esclusivamente sulla parte creativa.",
-      "I ragazzi hanno conquistato i biglietti per Wave by Vento e l'accesso agli uffici di Vento a OGR Torino, per fare shadowing al team e alle startup del loro batch.",
-      "Due partecipanti hanno trovato lavoro in startup italiane prima ancora della fine del programma.",
+      "I ragazzi hanno conquistato i biglietti per Wave by Vento e l'accesso agli uffici del fondo ad OGR Torino, per fare shadowing al team e alle startup all'interno del batch di Reef, il programma di venture building di Vento.",
+      "Quattro partecipanti hanno trovato lavoro in startup italiane entro tre mesi dopo fine del programma, ed altri otto portano ancora avanti i loro progetti.",
       "Tutto questo è stato possibile grazie a ==Vento== e a [Marco Venturini](https://www.linkedin.com/in/marco-venturini-74a4901bb/), partner principale di TeenVentures Vol.1.",
     ],
     winnersLabel: "Vincitori",
