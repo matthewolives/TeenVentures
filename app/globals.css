@@ -133,7 +133,32 @@ body {
   animation: bacheca-hint 2.4s ease-in-out infinite;
 }
 
+/* Loghi stampa in Home: scorrono in orizzontale, si illuminano al passaggio */
+@keyframes press-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.press-track {
+  animation: press-scroll 40s linear infinite;
+}
+
+.press-marquee:hover .press-track {
+  animation-play-state: paused;
+}
+
+.press-logo {
+  opacity: 0.4;
+  transition: opacity 250ms ease, filter 250ms ease;
+}
+
+.press-logo:hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 24px rgba(255, 255, 255, 0.3));
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .press-track,
   .bacheca-track,
   .bacheca-hint {
     animation: none;

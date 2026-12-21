@@ -42,8 +42,8 @@ Altri file in `app/`: `layout.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`.
 - `components/AfterHoursScroller.tsx` e `lib/luma.ts` non sono più usati (sostituiti dall'embed Luma)
 - Media: array `ARTICLES` in `app/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
 - Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
-- Homepage: sezione "Come apparso su" con loghi in `public/logo-*.webp`
-- Navbar dropdown Competizione è espandibile: aggiungere voci in `NAV_EDITIONS` array in `Navbar.tsx`
+- Homepage: sezione "Come apparso su" = nastro di loghi bianchi (`components/home/PressMarquee.tsx`, loghi bianchi su trasparente in `public/stampa/`)
+- Nel sito la parola "Competizione" è stata sostituita da "Programma" (gli URL restano `/competizione/...`). Navbar dropdown Programma è espandibile: aggiungere voci in `NAV_EDITIONS` array in `Navbar.tsx`
 - Logo: `public/Logo.png` (copiato da root del repo)
 - Deploy: push su `main` → Vercel (piano Hobby) tramite `.github/workflows/deploy.yml` che chiama il Deploy Hook (secret `VERCEL_DEPLOY_HOOK`). Non modificare quel workflow
 - Tutto il sito è in italiano

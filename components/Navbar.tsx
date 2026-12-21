@@ -39,7 +39,7 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-6 list-none">
-          {/* Competizione dropdown */}
+          {/* Programma dropdown */}
           <li
             ref={dropdownRef as RefObject<HTMLLIElement>}
             className="relative"
@@ -51,7 +51,7 @@ export default function Navbar() {
                 isCompetizione ? "opacity-100 underline underline-offset-4" : "opacity-80"
               }`}
             >
-              Competizione
+              Programma
               <span className="text-xs">▾</span>
             </button>
             {dropdownOpen && (
@@ -118,7 +118,7 @@ export default function Navbar() {
                 onClick={() => setDropdownOpen((o) => !o)}
                 className="font-mono text-sm text-white opacity-80 w-full text-left"
               >
-                Competizione ▾
+                Programma ▾
               </button>
               {dropdownOpen && (
                 <ul className="list-none pl-4 mt-2 flex flex-col gap-2">
