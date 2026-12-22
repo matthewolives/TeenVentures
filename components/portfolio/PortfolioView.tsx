@@ -144,13 +144,19 @@ export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary
             <li key={p.name}>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block">
                 <div className="relative aspect-[40/21] overflow-hidden border border-white/15">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
+                  {p.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-white/[0.04] transition duration-500 group-hover:scale-[1.03]">
+                      <span className="font-bryndan text-5xl md:text-6xl text-white">{p.name}</span>
+                    </div>
+                  )}
                   <div className={OVERLAY}>
                     <p className="font-mono text-sm lg:text-[15px] text-white/90 leading-relaxed">{p.description[lang]}</p>
                   </div>
@@ -158,9 +164,25 @@ export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary
                 <h2 className="mt-4 font-bryndan text-2xl md:text-3xl text-white group-hover:underline underline-offset-4">
                   {p.name}&nbsp;<span className="text-white/40">↗</span>
                 </h2>
-                <p className="mt-2 font-mono text-sm text-white/50">{p.founders[lang]}</p>
-                <p className={`${TOUCH_TEXT} text-sm`}>{p.description[lang]}</p>
               </a>
+              <p className="mt-2 font-mono text-sm text-white/50 leading-relaxed">
+                {t.foundedBy}{" "}
+                {p.founders.map((f, i) => (
+                  <span key={f.name}>
+                    {i > 0 && (i === p.founders.length - 1 ? ` ${t.and} ` : ", ")}
+                    <a
+                      href={f.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/75 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white transition-colors"
+                    >
+                      {f.name}
+                    </a>
+                    {f.edition && ` (T${EDITIONS.find((e) => e.id === f.edition)?.label})`}
+                  </span>
+                ))}
+              </p>
+              <p className={`${TOUCH_TEXT} text-sm`}>{p.description[lang]}</p>
             </li>
           ))}
         </ul>

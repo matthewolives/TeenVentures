@@ -204,6 +204,8 @@ const it = {
     title: "Portfolio",
     talents: "Talenti",
     projects: "Progetti",
+    foundedBy: "Fondato da",
+    and: "e",
     allEditions: "Tutte le edizioni",
     edition: "Edizione",
   },

@@ -204,6 +204,8 @@ const en: Dictionary = {
     title: "Portfolio",
     talents: "Talents",
     projects: "Projects",
+    foundedBy: "Founded by",
+    and: "and",
     allEditions: "All editions",
     edition: "Edition",
   },
