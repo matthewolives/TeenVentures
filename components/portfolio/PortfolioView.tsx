@@ -10,8 +10,8 @@ type Tab = "talents" | "projects";
 // La descrizione compare al passaggio del cursore sopra l'immagine.
 // Su telefono e tablet (niente cursore) sta sempre visibile sotto il nome.
 const OVERLAY =
-  "pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:flex items-center bg-black/85 p-5 lg:p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100";
-const TOUCH_TEXT = "mt-3 font-mono text-sm text-white/60 leading-relaxed [@media(hover:hover)]:hidden";
+  "pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:flex items-center bg-black/85 p-4 lg:p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100";
+const TOUCH_TEXT = "mt-3 font-mono text-white/60 leading-relaxed [@media(hover:hover)]:hidden";
 
 export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary["portfolio"] }) {
   const [tab, setTab] = useState<Tab>("talents");
@@ -111,7 +111,7 @@ export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary
       <div className="section-divider mt-10 md:mt-14 mb-12 md:mb-16" />
 
       {tab === "talents" ? (
-        <ul className="grid list-none gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid list-none grid-cols-2 gap-x-4 gap-y-10 md:gap-x-5 lg:grid-cols-4">
           {talents.map((p) => (
             <li key={p.name}>
               <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="group block">
@@ -124,16 +124,16 @@ export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary
                     className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div className={OVERLAY}>
-                    <p className="font-mono text-sm lg:text-[15px] text-white/90 leading-relaxed">{p.description[lang]}</p>
+                    <p className="font-mono text-[13px] text-white/90 leading-relaxed">{p.description[lang]}</p>
                   </div>
                 </div>
-                <h2 className="mt-4 font-bryndan text-xl lg:text-2xl text-white group-hover:underline underline-offset-4">
+                <h2 className="mt-3 font-bryndan text-lg md:text-xl text-white group-hover:underline underline-offset-4">
                   {p.name}&nbsp;<span className="text-white/40">↗</span>
                 </h2>
                 <p className="mt-1 font-mono text-xs tracking-widest text-white/40 uppercase">
                   TeenVentures {EDITIONS.find((e) => e.id === p.edition)?.label}
                 </p>
-                <p className={TOUCH_TEXT}>{p.description[lang]}</p>
+                <p className={`${TOUCH_TEXT} text-xs`}>{p.description[lang]}</p>
               </a>
             </li>
           ))}
@@ -159,7 +159,7 @@ export default function PortfolioView({ lang, t }: { lang: Locale; t: Dictionary
                   {p.name}&nbsp;<span className="text-white/40">↗</span>
                 </h2>
                 <p className="mt-2 font-mono text-sm text-white/50">{p.founders[lang]}</p>
-                <p className={TOUCH_TEXT}>{p.description[lang]}</p>
+                <p className={`${TOUCH_TEXT} text-sm`}>{p.description[lang]}</p>
               </a>
             </li>
           ))}
