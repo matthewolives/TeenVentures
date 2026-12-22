@@ -10,6 +10,7 @@ const en: Dictionary = {
 
   nav: {
     program: "Program",
+    portfolio: "Portfolio",
     afterHours: "After Hours",
     manifesto: "Manifesto",
     media: "Media",
@@ -195,6 +196,18 @@ const en: Dictionary = {
         a: "Yes. Write to us from the Contact page and we'll find the right arrangement together, while keeping the program independent.",
       },
     ],
+  },
+  portfolio: {
+    metaTitle: "Portfolio",
+    metaDescription:
+      "The under-20 talents who came out of TeenVentures and the projects they're building.",
+    title: "Portfolio",
+    talents: "Talents",
+    projects: "Projects",
+    foundedBy: "Founded by",
+    and: "and",
+    allEditions: "All editions",
+    edition: "Edition",
   },
 };
 
