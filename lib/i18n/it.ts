@@ -9,6 +9,7 @@ const it = {
 
   nav: {
     program: "Programma",
+    portfolio: "Portfolio",
     afterHours: "After Hours",
     manifesto: "Manifesto",
     media: "Media",
@@ -195,6 +196,16 @@ const it = {
         a: "Sì. Scrivici dalla pagina Contatti e troveremo insieme la formula giusta, nel rispetto dell'indipendenza del programma.",
       },
     ],
+  },
+  portfolio: {
+    metaTitle: "Portfolio",
+    metaDescription:
+      "I talenti under 20 usciti da TeenVentures e i progetti che stanno costruendo.",
+    title: "Portfolio",
+    talents: "Talenti",
+    projects: "Progetti",
+    allEditions: "Tutte le edizioni",
+    edition: "Edizione",
   },
 };
 
