@@ -6,7 +6,7 @@ import { useState } from "react";
 import { localePath, stripLocale, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/it";
 
-// Edizioni nel menu "Programma": per aggiungerne una, aggiungi una riga qui.
+// Edizioni nel menu "Builders Program": per aggiungerne una, aggiungi una riga qui.
 const NAV_EDITIONS = [{ label: "Vol.1", href: "/competizione/vol1" }];
 
 export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
@@ -14,11 +14,11 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
   const path = stripLocale(pathname); // pagina corrente senza prefisso di lingua
   const to = (href: string) => localePath(lang, href);
 
-  // Ordine del menu (dopo "Programma").
+  // Ordine del menu (dopo "Builders Program").
   const NAV_LINKS = [
+    { label: t.afterHours, href: "/after-hours" },
     { label: t.manifesto, href: "/manifesto" },
     { label: t.portfolio, href: "/portfolio" },
-    { label: t.afterHours, href: "/after-hours" },
     { label: t.media, href: "/media" },
     { label: t.donations, href: "/donazioni" },
     { label: t.contacts, href: "/contatti" },
@@ -69,8 +69,8 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-6 list-none">
-          {/* Programma dropdown */}
+        <ul className="hidden lg:flex items-center gap-6 list-none">
+          {/* Builders Program dropdown */}
           <li
             className="relative"
             onMouseEnter={() => setDropdownOpenOn(pathname)}
@@ -120,7 +120,7 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
         </ul>
 
         {/* Mobile: lingua + hamburger */}
-        <div className="md:hidden flex items-center gap-4">
+        <div className="lg:hidden flex items-center gap-4">
           {langSwitch}
           <button
             className="flex flex-col gap-1.5 p-2 cursor-pointer"
@@ -145,7 +145,7 @@ export default function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"]
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/20 bg-black">
+        <div className="lg:hidden border-t border-white/20 bg-black">
           <ul className="list-none px-6 py-4 flex flex-col gap-4">
             <li>
               <button

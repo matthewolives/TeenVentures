@@ -159,6 +159,7 @@ export const PROJECTS: Project[] = [
   {
     name: "The Walz",
     url: "https://www.linkedin.com/company/thewalz/home/",
+    image: "/portfolio/progetti/the-walz.jpg",
     founders: [
       { name: "Anthony Marchi", linkedin: "https://www.linkedin.com/in/anthony-marchi-thowny/", edition: "vol1" },
     ],
