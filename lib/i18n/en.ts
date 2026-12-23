@@ -9,7 +9,7 @@ const en: Dictionary = {
   },
 
   nav: {
-    program: "Program",
+    program: "Builders Program",
     portfolio: "Portfolio",
     afterHours: "After Hours",
     manifesto: "Manifesto",
@@ -31,7 +31,7 @@ const en: Dictionary = {
       "is the program for Italy's most talented and hungry under-20s, whose potential is still untapped.",
     manifestoCta: "Read our manifesto",
     programsLabel: "Our programs",
-    programTitle: "Program",
+    programTitle: "Builders Program",
     programText: "Discover the program that turns young talent into the next generation of Italian professionals",
     afterHoursText:
       "Webinars on entrepreneurship and startups with new guests every Thursday evening, open to all under-20s in Italy",

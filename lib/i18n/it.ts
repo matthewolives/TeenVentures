@@ -8,7 +8,7 @@ const it = {
   },
 
   nav: {
-    program: "Programma",
+    program: "Builders Program",
     portfolio: "Portfolio",
     afterHours: "After Hours",
     manifesto: "Manifesto",
@@ -30,7 +30,7 @@ const it = {
       "è il programma per gli under 20 più talentuosi ed affamati d'Italia, il cui potenziale è ancora inespresso.",
     manifestoCta: "Leggi il nostro manifesto",
     programsLabel: "I nostri programmi",
-    programTitle: "Programma",
+    programTitle: "Builders Program",
     programText:
       "Scopri il programma che trasforma giovani talenti nella nuova generazione di professionisti italiani",
     afterHoursText:

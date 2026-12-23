@@ -44,7 +44,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 
 ## Componenti condivisi
 
-- `components/Navbar.tsx` — sticky top, logo a sinistra, menu + dropdown Programma + selettore lingua a destra
+- `components/Navbar.tsx` — sticky top, logo a sinistra, menu + dropdown Builders Program + selettore lingua a destra
 - `components/Footer.tsx` — logo small a sinistra, copyright a destra
 
 ## Note
@@ -55,7 +55,7 @@ Le cartelle `app/`, `components/`, `lib/` e `public/` sono nella root di `websit
 - Media: array `ARTICLES` in `app/[lang]/media/page.tsx`; ordine voluto: Forbes primo, StartupItalia secondo
 - Homepage, bacheca nella prima schermata (`components/home/`): gli originali stanno in `public/Bacheca/` (esclusa da git, file troppo pesanti). Per aggiungere materiale: metti il file lì e lancia `node scripts/prepara-bacheca.mjs` (serve ffmpeg), che genera `public/board/` e `lib/bacheca.json`; poi committa quei due
 - Homepage: sezione "Come apparso su" = nastro di loghi bianchi (`components/home/PressMarquee.tsx`, loghi bianchi su trasparente in `public/stampa/`)
-- Nel sito la parola "Competizione" è stata sostituita da "Programma" (gli URL restano `/competizione/...`). Navbar dropdown Programma è espandibile: aggiungere voci in `NAV_EDITIONS` array in `Navbar.tsx`
+- Nel sito la parola "Competizione" è stata sostituita da "Builders Program" come nome in Navbar e Home, in entrambe le lingue (gli URL restano `/competizione/...`; nelle frasi "programma" resta nome comune). Navbar dropdown Builders Program è espandibile: aggiungere voci in `NAV_EDITIONS` array in `Navbar.tsx`
 - Logo: `public/Logo.png` (copiato da root del repo)
 - Deploy: push su `main` → Vercel (piano Hobby) tramite `.github/workflows/deploy.yml` che chiama il Deploy Hook (secret `VERCEL_DEPLOY_HOOK`). Non modificare quel workflow
 - Il sito è in italiano (lingua principale) e in inglese: vedi sezione Lingue
